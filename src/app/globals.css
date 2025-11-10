@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  min-height: 100vh;
+  background-color: rgb(15 23 42);
+  color: rgb(226 232 240);
+  font-family: var(--font-sans, ui-sans-serif, system-ui);
+}
+
