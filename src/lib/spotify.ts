@@ -59,3 +59,31 @@ export async function getUserSavedTracks(
     externalUrl: item.track.external_urls.spotify,
   }));
 }
+
+export async function getUserTopArtists(
+  accessToken: string | undefined,
+  { limit = 20 }: { limit?: number } = {}
+) {
+  if (!accessToken) {
+    throw new Error('Missing access token when fetching liked tracks.');
+  }
+
+  const spotifyApi = getSpotifyApi(accessToken);
+  const { body } = await spotifyApi.getMyTopArtists({ limit });
+
+  return body.items.map((item) => ({
+    id: item.id,
+    name: item.name,
+    genre: item.genres[0],
+  }));
+}
+
+export async function getUser(accessToken: string | undefined) {
+  if (!accessToken) {
+    throw new Error('Missing access token when fetching liked tracks.');
+  }
+
+  const spotifyApi = getSpotifyApi(accessToken);
+  const { body } = await spotifyApi.getMe();
+  return body;
+}
